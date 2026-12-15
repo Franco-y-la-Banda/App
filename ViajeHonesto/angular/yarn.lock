@@ -2,88 +2,88 @@
 # yarn lockfile v1
 
 
-"@abp/ng.account.core@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.account.core/-/ng.account.core-9.3.3.tgz#f8659ee796bd944dd62f32a4b8b7ff5cd1581780"
-  integrity sha512-6CB7xJonxkZcesgaNLEdNDkNKUoCiqdVDWu4LSlPf3FeKFGzHvS0ALO2VigMzljP5F8h2taCzuVj+Xl7UgdJeA==
+"@abp/ng.account.core@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.account.core/-/ng.account.core-9.3.7.tgz#addda033f138a5d5c0a8c83d580f2d311873e9ca"
+  integrity sha512-OeHf8NPDXRfn48Uj+p3Ok5iwYekn45EetrE/gnZAP6ZY7qQmMqBBMbfUsYqoXx/OEToF0hgPf0kgf80nV4aEGQ==
   dependencies:
-    "@abp/ng.core" "~9.3.3"
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.core" "~9.3.7"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.account@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.account/-/ng.account-9.3.3.tgz#53ebf0e3e34aa9ab84a7bd57955c00d5d4377760"
-  integrity sha512-2oJxXiBNtkKxR2pwEujA9A2Gdy9l79d5UMilW/Lx3Ygxly/m/dWE2kndjWnOmrkP/waN+0KO0JM6XkYp+0c+MA==
+"@abp/ng.account@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.account/-/ng.account-9.3.7.tgz#f55a3d6e7a5504651e507286c97599d117a8e42a"
+  integrity sha512-laQUE6w6CCgfZdeBc+7MVCZwgh8+aipjNL9Kt0CzEq1puXPQ35a0faEbC8dlSQDAlo/vH2wxzC9YV9qDPxh6ow==
   dependencies:
-    "@abp/ng.account.core" "~9.3.3"
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.account.core" "~9.3.7"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.components@~9.3.2", "@abp/ng.components@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.components/-/ng.components-9.3.3.tgz#023f8e7a06fbc7773a73dbbd06956eb3e07313d3"
-  integrity sha512-vCs5/G5fVvnA37yiYvyERVhNUlAAxs+68+F7ztbxlaPRvKkttUlSfgk9ezmNuMmHniGkWU/bhrI3mcESWsKT/A==
+"@abp/ng.components@9.3.7", "@abp/ng.components@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.components/-/ng.components-9.3.7.tgz#31accf777ca1f6457b31ccc28356e121e2554715"
+  integrity sha512-zQ/OcKHH6yhXBv9wJIQGZYakCsfc74/rqGqeGWzxcOHNdKQ/QBjLEFnVQEeppk9kBEOm0ABNBsOXnwGlh56dzQ==
   dependencies:
     "@ctrl/tinycolor" "^4.0.0"
     chart.js "^3.5.1"
     ng-zorro-antd "~20.0.0"
     tslib "^2.0.0"
 
-"@abp/ng.core@~9.3.2", "@abp/ng.core@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.core/-/ng.core-9.3.3.tgz#94d50626ae54d8cd03ec85fde57587a0689801a3"
-  integrity sha512-ZFssSDXEgQwfTheseoWz7YY+/8cv25U8NSFEkwF+kFdzm4uLw2ozK70n9e4tsMBArDlUT+2hv81viHN5FdzeIw==
+"@abp/ng.core@9.3.7", "@abp/ng.core@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.core/-/ng.core-9.3.7.tgz#89a80cad29b11aa4a06c998c5b99096dbd8389d1"
+  integrity sha512-Lm3uBYx21W1kawLBFSjejj4D/uE2pRq5lIVIxa8lrwfaoGgkLZgl19WvMX3oBiUcMWpd4oi5sClgAPCXZX7tUg==
   dependencies:
-    "@abp/utils" "~9.3.3"
+    "@abp/utils" "~9.3.7"
     just-clone "^6.0.0"
     just-compare "^2.0.0"
     luxon "^3.0.0"
     ts-toolbelt "^9.0.0"
     tslib "^2.0.0"
 
-"@abp/ng.feature-management@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.feature-management/-/ng.feature-management-9.3.3.tgz#e196e1c5fd6eb9cff8fd538c21db01b97f32bddc"
-  integrity sha512-a0Up/PXb6J+rFdLFoIHnjOOIWdgocT4NENq7uQC2OBUKi3R5u4r15N/wkrRLbuzR1Hh5iLjbozSWm42F3KGgqQ==
+"@abp/ng.feature-management@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.feature-management/-/ng.feature-management-9.3.7.tgz#9448be2b1f1e67a4531ca4a710238e12932df669"
+  integrity sha512-7aBWcd4KHzuxej4T44i6lfE4TrZa2O5Ay4y+/lxhST66ebPVdcpZ8hqjDHVb7Fax32rXtlzrOjA8Qrk49BA0vg==
   dependencies:
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.identity@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.identity/-/ng.identity-9.3.3.tgz#69cf1ef549f338ed26dc2ae6e6aff072da1ce65e"
-  integrity sha512-ZSxGI+Fuj55Im4SIPQ+7vw164Bxbqr9MhcNrfc8nWv+X8yHK4eJCiT/NNUh22U1S6fC/ZHBdGdNlbBnqXd2cvQ==
+"@abp/ng.identity@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.identity/-/ng.identity-9.3.7.tgz#a7a6e9cd752d54a84e7e4a48f8f45f6221cf6900"
+  integrity sha512-F00lD9TzZpeCzP64/Bd5rw6Bb9RhXcM6IY7U51N67P1h32ctWUjT6W4tRC+X1sWA1EgjjhS1P/Lx27olze2WgA==
   dependencies:
-    "@abp/ng.components" "~9.3.3"
-    "@abp/ng.permission-management" "~9.3.3"
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.components" "~9.3.7"
+    "@abp/ng.permission-management" "~9.3.7"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.oauth@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.oauth/-/ng.oauth-9.3.3.tgz#48fcd74d78048cbe8326fac8405eedc0c15a5ec3"
-  integrity sha512-xu3aeIL+rPVht9mIuq/hSQ2jjcUncfYZYZHa07lljiR/A+tipCBS8w9WwtMIT/jSfbWKftvHSYrrw1v+vbb9JQ==
+"@abp/ng.oauth@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.oauth/-/ng.oauth-9.3.7.tgz#4904a5654f61987f70fa933ec32c91881c55e3fe"
+  integrity sha512-/IYHYNdLlsCoYp4DI9AsTkCoz2TD+NFG/jFlZbqz3jktBuSLShvVmuwqzQxaN+TihS5SyeCuwh03o3vequO0MQ==
   dependencies:
-    "@abp/ng.core" "~9.3.3"
-    "@abp/utils" "~9.3.3"
+    "@abp/ng.core" "~9.3.7"
+    "@abp/utils" "~9.3.7"
     angular-oauth2-oidc "^20.0.0"
     just-clone "^6.0.0"
     just-compare "^2.0.0"
     tslib "^2.0.0"
 
-"@abp/ng.permission-management@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.permission-management/-/ng.permission-management-9.3.3.tgz#de413fd38ce8b1b4932492faa628044969509403"
-  integrity sha512-uKDlLj7ddoAenC09aehetVLQ1jFjTciWQ5QjBvmrXwGPmEQHi1EniHDSH1v6JETF1rwg86tGxrERbAX3xQX1bw==
+"@abp/ng.permission-management@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.permission-management/-/ng.permission-management-9.3.7.tgz#b3442e3258b8453953fe20e41d4a546b96eff5dc"
+  integrity sha512-nFxs92IaS0/G/57CfB0bwRzgOAfj5CvJBR46402QfDAvcKEtHlkE2p9CrNIbR+UP0iK0n70+yrH6+ec9ZWeWjA==
   dependencies:
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.schematics@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.schematics/-/ng.schematics-9.3.3.tgz#0d10e2b914dcfd2a65c4eadc7229b01a74e589bb"
-  integrity sha512-e3TleuDomaQhNKzMLYdFT5AggYtNa7atrA/dFwZj+0DyBX1A/4zTxrLmcrTcyLcM8o5VDzwDu9jpTnpLY3Z/sQ==
+"@abp/ng.schematics@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.schematics/-/ng.schematics-9.3.7.tgz#cecc275dfa4fc9b86bdf9502f8138946406afe38"
+  integrity sha512-QxHWkCtgsFr2irNZIePHds4kUYmH7iupCRe8BfrcfO8hBa4dBlLz50ZlhY/BQBPQ2g9ltrUpC74a/rWC68+rXQ==
   dependencies:
     "@angular-devkit/core" "~20.0.0"
     "@angular-devkit/schematics" "~20.0.0"
@@ -93,30 +93,30 @@
     should-quote "^1.0.0"
     typescript "~5.8.0"
 
-"@abp/ng.setting-management@~9.3.2":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.setting-management/-/ng.setting-management-9.3.3.tgz#6e99a298db63339cbf93af840eba99afa1646690"
-  integrity sha512-KzcWuqxrrilsOQuT9H3FiFfzbprEYUsHA8FKAFvKaOq5Ykq/jR7xTY/bX1jXo/QUtDudhXa7wBoj+GWyiAXvLg==
+"@abp/ng.setting-management@9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.setting-management/-/ng.setting-management-9.3.7.tgz#e24d941e60a696d28e585ced5ae9c3a18361dc75"
+  integrity sha512-LDkg20bT47EIPlqlRC0ln6ErFon79+kwff1OKNdr+6FJ4twNVDmmhv3iKKH0aGmeYM37wksJKRcYoOjDBHphEQ==
   dependencies:
-    "@abp/ng.components" "~9.3.3"
-    "@abp/ng.theme.shared" "~9.3.3"
+    "@abp/ng.components" "~9.3.7"
+    "@abp/ng.theme.shared" "~9.3.7"
     tslib "^2.0.0"
 
-"@abp/ng.theme.lepton-x@~4.3.2":
-  version "4.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.theme.lepton-x/-/ng.theme.lepton-x-4.3.3.tgz#f3df60671b820c19982f0c7dea2b00ea6437ddb1"
-  integrity sha512-eRggxqORIZpdEAahKVhSd7uPv4p90slC3rmKKbRktHCIiEB/V+MjqpIMBsCBfucRZ1sTZJae2l2+pu66n7IKSQ==
+"@abp/ng.theme.lepton-x@4.3.7":
+  version "4.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.theme.lepton-x/-/ng.theme.lepton-x-4.3.7.tgz#b011d51fc9f52e4245c60953bc17506bbc1185d0"
+  integrity sha512-QaSjmVcUpni6txzgv/lpd2FhxBI4w3HWFoJicIOJUVdgXu6mYhF3ddpRS/IXw2aGJ7yneVMkn5OfAGvuYdrs0Q==
   dependencies:
-    "@volo/abp.ng.lepton-x.core" "4.3.3"
-    "@volo/ngx-lepton-x.lite" "4.3.3"
+    "@volo/abp.ng.lepton-x.core" "4.3.7"
+    "@volo/ngx-lepton-x.lite" "4.3.7"
     tslib "^2.3.0"
 
-"@abp/ng.theme.shared@~9.3.2", "@abp/ng.theme.shared@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/ng.theme.shared/-/ng.theme.shared-9.3.3.tgz#4f9431ea739b43c4798756c5da524f91379a5356"
-  integrity sha512-85+ULof8rGP1wLfFJ2lOMhO6yu0L36Jjk49bN84VdMSuR4yM89AGQOlnJPDhDMgZhip+Nt3oWSaiO3e37od0fA==
+"@abp/ng.theme.shared@9.3.7", "@abp/ng.theme.shared@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/ng.theme.shared/-/ng.theme.shared-9.3.7.tgz#cce4b9c54cde7376e4ce9df6c3c2410e397d3c9d"
+  integrity sha512-8Def9Yf86t9P4BLDf2MY/VE/GanRi5G0YORxPJ3UhDHIXOxo/q11mirxbup++bEQzFAe2rq7hwtB+dxVNqHQ0g==
   dependencies:
-    "@abp/ng.core" "~9.3.3"
+    "@abp/ng.core" "~9.3.7"
     "@fortawesome/fontawesome-free" "^6.0.0"
     "@ng-bootstrap/ng-bootstrap" "~19.0.0"
     "@ngx-validate/core" "^0.2.0"
@@ -125,10 +125,10 @@
     bootstrap "^5.0.0"
     tslib "^2.0.0"
 
-"@abp/utils@~9.3.3":
-  version "9.3.3"
-  resolved "https://registry.yarnpkg.com/@abp/utils/-/utils-9.3.3.tgz#e8cda12eb1f7432787072c2d5fe9905b7613e2ec"
-  integrity sha512-X1q9hod+Z6x/QypixI8BVvnMOqncQXM/Vs2Kq2p0jJJsNoerOFqGr+qLqZ5x3e5CoSz0H/38VjaG1yxIoq2exA==
+"@abp/utils@~9.3.7":
+  version "9.3.7"
+  resolved "https://registry.yarnpkg.com/@abp/utils/-/utils-9.3.7.tgz#27f4cbdb376e49c626ce028404cf76544084de8c"
+  integrity sha512-uoWts5FayZuSNg3nfjIIHrSjrxLkWqNdM4ivhl1dYooA0qAWYhYJV1ebH62bXHND1tMav1QdIRcOz61DZbhl0Q==
   dependencies:
     just-compare "^2.3.0"
 
@@ -3040,29 +3040,29 @@
   resolved "https://registry.yarnpkg.com/@vitejs/plugin-basic-ssl/-/plugin-basic-ssl-2.0.0.tgz#9169bfe748743b8806553e0d1aa78e8227c27b2d"
   integrity sha512-gc9Tjg8bUxBVSTzeWT3Njc0Cl3PakHFKdNfABnZWiUgbxqmHDEn7uECv3fHVylxoYgNzAcmU7ZrILz+BwSo3sA==
 
-"@volo/abp.ng.lepton-x.core@4.3.3":
-  version "4.3.3"
-  resolved "https://registry.yarnpkg.com/@volo/abp.ng.lepton-x.core/-/abp.ng.lepton-x.core-4.3.3.tgz#cc63fffae17da24d7644143b4d602cad9e642c2b"
-  integrity sha512-do+BE36y0ggt8Splod1woYvngLx+66DoTXRFc0B3b5kx6tpk/FtZpulwVxqyIYfW8bJ7iXmlsl0VGl3Gow5p8g==
+"@volo/abp.ng.lepton-x.core@4.3.7":
+  version "4.3.7"
+  resolved "https://registry.yarnpkg.com/@volo/abp.ng.lepton-x.core/-/abp.ng.lepton-x.core-4.3.7.tgz#0693d9e276d29ce9baec2e4cbc7ce8af1864b28c"
+  integrity sha512-So5q8GTZ4C9vYezA9+LzjvVWgnVQqXaQnLi9Dn1qUhBKChJpoulb5Kd3dpthuAFhzIAM7kUtikiSl3M6JDKsZw==
   dependencies:
-    "@volo/ngx-lepton-x.core" "4.3.3"
+    "@volo/ngx-lepton-x.core" "4.3.7"
     tslib "^2.3.0"
 
-"@volo/ngx-lepton-x.core@4.3.3":
-  version "4.3.3"
-  resolved "https://registry.yarnpkg.com/@volo/ngx-lepton-x.core/-/ngx-lepton-x.core-4.3.3.tgz#e5c50b455912c38470afb432f0466172b43e1987"
-  integrity sha512-7kSrbPGZUZIRD4REcA3Q6lPSdEQlqn++1oKUFRvU3N3jA9f3XLxSZ0zRQyvEgjHeLaIsIRtwYlY3U/xstoP4lw==
+"@volo/ngx-lepton-x.core@4.3.7":
+  version "4.3.7"
+  resolved "https://registry.yarnpkg.com/@volo/ngx-lepton-x.core/-/ngx-lepton-x.core-4.3.7.tgz#cf3ae9d1945e831b09702aeaa1434e76d277b576"
+  integrity sha512-qdMjP/TEBKS9LXHR2mT4mxxUd+WbMvHqOQTKygt6QOHzyTzjCMr7WP5pnf4/0K9v6yf4P6JYwxT2TC1Sl0j5mw==
   dependencies:
     ts-toolbelt "^9.0.0"
     tslib "^2.3.0"
 
-"@volo/ngx-lepton-x.lite@4.3.3":
-  version "4.3.3"
-  resolved "https://registry.yarnpkg.com/@volo/ngx-lepton-x.lite/-/ngx-lepton-x.lite-4.3.3.tgz#863e59cbde0b866daff47f81eefa81b74204c7c3"
-  integrity sha512-+XNbtBDS3JvZHm3kN+H7e0qsVkt8c5jRNRCwJ9DfQHwJpP4kut7kGhjz6KB0Hnqq87+ByxnwGMAQ77ZDY9z/1A==
+"@volo/ngx-lepton-x.lite@4.3.7":
+  version "4.3.7"
+  resolved "https://registry.yarnpkg.com/@volo/ngx-lepton-x.lite/-/ngx-lepton-x.lite-4.3.7.tgz#4ac66371790de5239f2dede28d4c2bc2bf5d3aac"
+  integrity sha512-atQy7jl3UlGX0D/KQlhj6XUZASmfxvJP4dSoZuLprztDPzmp+KYp7fFWYiZ7D/oY2efJIVVfeAmrxvk+0bmnWg==
   dependencies:
     "@ng-bootstrap/ng-bootstrap" "~19.0.0"
-    "@volo/ngx-lepton-x.core" "4.3.3"
+    "@volo/ngx-lepton-x.core" "4.3.7"
     bootstrap-icons "~1.7.2"
     tslib "^2.3.0"
 
