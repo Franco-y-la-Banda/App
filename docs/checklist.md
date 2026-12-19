@@ -69,6 +69,6 @@ Todos los métodos de backend deberán tener pruebas unitarias y/o de integraci�
 
 # Misc
 
-- [ ] Actualizar la Wiki.
+- [x] ~~Actualizar la Wiki.~~
   - [x] ~~Reemplazar el modelo de Astah por Mermaid (`design/`).~~
-  - [ ] Pegar el diagrama y la descripción de las clases en "Modelo de Dominio ‐ TP Final".
+  - [x] ~~Pegar el diagrama y la descripción de las clases en "Modelo de Dominio ‐ TP Final".~~
