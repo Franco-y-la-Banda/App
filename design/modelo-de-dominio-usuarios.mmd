@@ -1,0 +1,147 @@
+classDiagram
+    direction TB
+
+    namespace UserAggregate {
+        class User {
+            <<aggregate root>>
+            +Guid Id
+            +string UserName
+            +string Email
+            +string Name
+            +string Surname
+            +NotificationPreference Preferences
+            +ProfilePhoto Photo
+        }
+        class NotificationPreference {
+            <<value object>>
+            +bool OnScreen
+            +bool Email
+            +NotificationFrequency Frequency
+        }
+        class ProfilePhoto {
+            <<value object>>
+            +string Path
+        }
+        class NotificationFrequency {
+            <<enumeration>>
+            Immediate
+            Weekly
+        }
+    }
+
+    namespace Identity {
+        class IdentityUser {
+            <<external>>
+            +Guid Id
+            +string UserName
+            +string Email
+        }
+        class IdentityRole {
+            <<external>>
+            +string Name
+        }
+        class Permission {
+            <<external>>
+            +string Name
+        }
+    }
+
+    namespace WatchlistAggregate {
+        class Watchlist {
+            <<aggregate root>>
+            +Guid Id
+            +Guid UserId
+            +AddDestination(Guid destinationId) void
+            +RemoveDestination(Guid destinationId) void
+        }
+        class WatchlistItem {
+            <<entity>>
+            +Guid DestinationId
+            +DateTime DateAdded
+        }
+        class WatchlistRepository {
+            <<repository>>
+        }
+    }
+
+    namespace ReviewAggregate {
+        class Review {
+            <<aggregate root>>
+            +Guid DestinationId
+            +Guid UserId
+            +Rating Rating
+            +Comment Comment
+            +SetRating(Rating rating) void
+            +SetComment(Comment comment) void
+        }
+        class Rating {
+            <<value object>>
+            +int Value
+        }
+        class Comment {
+            <<value object>>
+            +string Text
+        }
+        class ReviewRepository {
+            <<repository>>
+        }
+        class ReviewCreatedEvent {
+            <<domain event>>
+            +Guid DestinationId
+            +Guid UserId
+            +DateTime OccurredOn
+        }
+    }
+
+    namespace ExperienceAggregate {
+        class Experience {
+            <<aggregate root>>
+            +Guid Id
+            +Guid DestinationId
+            +Guid UserId
+            +string Title
+            +string Description
+            +ExperienceValuation Valuation
+            +List~string~ Keywords
+        }
+        class ExperienceValuation {
+            <<enumeration>>
+            Positive
+            Neutral
+            Negative
+        }
+        class ExperienceRepository {
+            <<repository>>
+        }
+    }
+
+    namespace Referencias {
+        class Destination {
+            <<aggregate root>>
+            +Guid Id
+            +string Name
+        }
+    }
+
+    IdentityUser <|-- User
+    User "*" --> "*" IdentityRole : roles
+    IdentityRole "1" --> "*" Permission : concede
+    User "1" *-- "1" NotificationPreference
+    User "1" *-- "0..1" ProfilePhoto
+
+    User "1" --> "1" Watchlist : posee
+    Watchlist "1" *-- "*" WatchlistItem
+    WatchlistItem "*" --> "1" Destination : referencia
+
+    User "1" --> "*" Review : escribe
+    Destination "1" --> "*" Review : recibe
+    Review "1" *-- "1" Rating
+    Review "1" *-- "0..1" Comment
+    Review ..> ReviewCreatedEvent : publica
+
+    User "1" --> "*" Experience : publica
+    Destination "1" --> "*" Experience : tiene
+    Experience ..> ExperienceValuation : usa
+
+    note for Review "Clave compuesta: DestinationId + UserId"
+    note for Rating "Valor entre 1 y 5"

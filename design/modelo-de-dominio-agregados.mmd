@@ -1,0 +1,76 @@
+flowchart TB
+    subgraph Identity["ABP Identity (externo)"]
+        IU[IdentityUser]
+        IR[IdentityRole]
+        IP[Permission]
+    end
+
+    subgraph User["User aggregate"]
+        U[User]
+        NP[NotificationPreference]
+        PP[ProfilePhoto]
+    end
+
+    subgraph Destination["Destination aggregate"]
+        D[Destination]
+        C[Coordinate]
+        DP[DestinationPhoto]
+    end
+
+    subgraph Watchlist["Watchlist aggregate"]
+        W[Watchlist]
+        WI[WatchlistItem]
+    end
+
+    subgraph Review["Review aggregate"]
+        R[Review]
+        RT[Rating]
+        CM[Comment]
+    end
+
+    subgraph Experience["Experience aggregate"]
+        E[Experience]
+    end
+
+    subgraph Notification["Notification aggregate"]
+        N[Notification]
+        UN[UserNotification]
+    end
+
+    subgraph Monitoring["Monitoring aggregate"]
+        SL[SearchLog]
+        AL[ApiCallLog]
+    end
+
+    subgraph External["Sistemas externos"]
+        G[GeoDB Cities]
+        M[Email]
+        AU[ABP AuditLog]
+    end
+
+    DASH[Dashboard y auditoría]
+
+    IU -.->|extiende| U
+    U --> NP
+    U --> PP
+    U -->|1| W
+    W --> WI
+    U -->|*| R
+    U -->|*| E
+    U -->|*| UN
+    U -->|*| SL
+    D --> C
+    D --> DP
+    D -->|*| R
+    D -->|*| E
+    D -->|*| W
+    D -->|*| N
+    N -->|*| UN
+    G -.->|datos| D
+    N -.-> M
+    SL --> DASH
+    AL --> DASH
+    R --> DASH
+    W --> DASH
+    U --> DASH
+    AU --> DASH

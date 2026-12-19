@@ -1,0 +1,108 @@
+classDiagram
+    direction TB
+
+    namespace DestinationAggregate {
+        class Destination {
+            <<aggregate root>>
+            +Guid Id
+            +string WikiDataId
+            +string Name
+            +string Country
+            +string Region
+            +long Population
+            +Coordinate Coordinate
+            +List~DestinationPhoto~ Photos
+            +AddPhoto(Guid photoId, string path) void
+            +RemovePhoto(Guid photoId) void
+        }
+        class Coordinate {
+            <<value object>>
+            +float Latitude
+            +float Longitude
+        }
+        class DestinationPhoto {
+            <<entity>>
+            +Guid PhotoId
+            +Guid DestinationId
+            +string Path
+        }
+        class DestinationUpdatedEvent {
+            <<domain event>>
+            +Guid DestinationId
+            +List~string~ ChangedFields
+            +DateTime OccurredOn
+        }
+        class DestinationFactory {
+            <<factory>>
+            +CreateFromGeoDb(...) Destination
+        }
+        class DestinationRepository {
+            <<repository>>
+            +FindByWikiDataId(string wikiDataId) Destination
+        }
+    }
+
+    namespace NotificationAggregate {
+        class Notification {
+            <<aggregate root>>
+            +Guid Id
+            +Guid DestinationId
+            +NotificationType Type
+            +string Title
+            +string Message
+            +DateTime CreatedAt
+        }
+        class NotificationType {
+            <<enumeration>>
+            DestinationUpdated
+            NewReview
+        }
+        class UserNotification {
+            <<aggregate root>>
+            +Guid UserId
+            +Guid NotificationId
+            +bool IsRead
+            +DateTime ReadAt
+            +MarkAsRead() void
+        }
+        class NotificationDispatcher {
+            <<domain service>>
+            +Dispatch(DestinationUpdatedEvent event) void
+            +Dispatch(ReviewCreatedEvent event) void
+        }
+        class NotificationRepository {
+            <<repository>>
+        }
+        class UserNotificationRepository {
+            <<repository>>
+        }
+    }
+
+    namespace Referencias {
+        class User {
+            <<aggregate root>>
+            +Guid Id
+        }
+        class ReviewCreatedEvent {
+            <<domain event>>
+        }
+    }
+
+    Destination "1" *-- "1" Coordinate
+    Destination "1" *-- "*" DestinationPhoto
+    Destination ..> DestinationUpdatedEvent : publica
+    DestinationFactory ..> Destination : crea
+    DestinationRepository ..> Destination : persiste
+
+    Destination "1" --> "*" Notification : origina
+    Notification "1" *-- "1" NotificationType
+    Notification "1" --> "*" UserNotification : se entrega como
+    User "1" --> "*" UserNotification : recibe
+
+    NotificationDispatcher ..> Notification : crea
+    NotificationDispatcher ..> UserNotification : crea
+    NotificationDispatcher ..> DestinationUpdatedEvent : escucha
+    NotificationDispatcher ..> ReviewCreatedEvent : escucha
+
+    note for DestinationPhoto "Clave compuesta: PhotoId + DestinationId"
+    note for UserNotification "Clave compuesta: UserId + NotificationId"

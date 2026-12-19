@@ -1,0 +1,79 @@
+classDiagram
+    direction TB
+
+    namespace MonitoringAggregate {
+        class SearchLog {
+            <<aggregate root>>
+            +Guid Id
+            +Guid UserId
+            +Guid DestinationId
+            +string Query
+            +string Country
+            +string Region
+            +int ResultCount
+            +DateTime CreatedAt
+        }
+        class ApiCallLog {
+            <<aggregate root>>
+            +Guid Id
+            +string Provider
+            +string Endpoint
+            +int DurationMs
+            +bool Success
+            +string Error
+            +DateTime CreatedAt
+        }
+        class SearchLogRepository {
+            <<repository>>
+        }
+        class ApiCallLogRepository {
+            <<repository>>
+        }
+    }
+
+    namespace Audit {
+        class AuditLog {
+            <<external>>
+        }
+        class IdentitySecurityLog {
+            <<external>>
+        }
+    }
+
+    namespace ApplicationServices {
+        class DashboardAppService {
+            <<application service>>
+            +GetUsageMetrics() UsageMetrics
+            +GetApiMetrics() ApiMetrics
+            +ExportMetrics(string format) File
+        }
+        class AuditQueryService {
+            <<application service>>
+            +GetUserActivity(...) List~AuditEntry~
+            +GetSecurityLogs(...) List~SecurityLogEntry~
+        }
+    }
+
+    namespace Referencias {
+        class User {
+            <<aggregate root>>
+            +Guid Id
+        }
+        class Destination {
+            <<aggregate root>>
+            +Guid Id
+            +string Name
+        }
+    }
+
+    User "1" --> "*" SearchLog : busca
+    SearchLog "*" --> "0..1" Destination : consulta
+    SearchLogRepository ..> SearchLog : persiste
+    ApiCallLogRepository ..> ApiCallLog : persiste
+    DashboardAppService ..> SearchLog : consulta
+    DashboardAppService ..> ApiCallLog : consulta
+    AuditQueryService ..> AuditLog : consulta
+    AuditQueryService ..> IdentitySecurityLog : consulta
+
+    note for DashboardAppService "Consulta User, Destination, Review, Experience y Watchlist para las métricas internas"
+    note for AuditQueryService "AuditLog e IdentitySecurityLog los provee ABP"
