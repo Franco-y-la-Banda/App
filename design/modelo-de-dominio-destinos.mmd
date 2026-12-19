@@ -95,7 +95,7 @@ classDiagram
     DestinationRepository ..> Destination : persiste
 
     Destination "1" --> "*" Notification : origina
-    Notification "1" *-- "1" NotificationType
+    Notification ..> NotificationType : usa
     Notification "1" --> "*" UserNotification : se entrega como
     User "1" --> "*" UserNotification : recibe
 

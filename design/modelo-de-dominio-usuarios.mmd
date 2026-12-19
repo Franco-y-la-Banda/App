@@ -127,6 +127,7 @@ classDiagram
     User "*" --> "*" IdentityRole : roles
     IdentityRole "1" --> "*" Permission : concede
     User "1" *-- "1" NotificationPreference
+    NotificationPreference ..> NotificationFrequency : usa
     User "1" *-- "0..1" ProfilePhoto
 
     User "1" --> "1" Watchlist : posee

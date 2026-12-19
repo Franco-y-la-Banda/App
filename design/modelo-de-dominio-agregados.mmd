@@ -37,7 +37,7 @@ flowchart TB
         UN[UserNotification]
     end
 
-    subgraph Monitoring["Monitoring aggregate"]
+    subgraph Monitoring["Monitoring aggregates"]
         SL[SearchLog]
         AL[ApiCallLog]
     end
@@ -72,5 +72,7 @@ flowchart TB
     AL --> DASH
     R --> DASH
     W --> DASH
+    D --> DASH
+    E --> DASH
     U --> DASH
     AU --> DASH
