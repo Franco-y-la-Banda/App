@@ -10,7 +10,7 @@ Diagrama de clases del TP en [Mermaid](https://mermaid.js.org/). La explicación
 | `modelo-de-dominio-usuarios.mmd` | `User`, Identity (ABP), `Watchlist`, `Review`, `Experience`. |
 | `modelo-de-dominio-destinos.mmd` | `Destination` y `Notification`. |
 | `modelo-de-dominio-monitoreo.mmd` | `SearchLog`, `ApiCallLog`, `Audit` (ABP) y servicios de consulta. |
-| `*.svg` | Export de cada vista. |
+| `*.png` | Export de cada vista (fondo blanco). |
 
 ## Render
 
@@ -18,6 +18,6 @@ Requiere Node 18+.
 
 ```powershell
 Get-ChildItem design/modelo-de-dominio-*.mmd | ForEach-Object {
-  npx -y @mermaid-js/mermaid-cli -i $_.FullName -o ($_.FullName -replace '\.mmd$', '.svg') -b transparent
+  npx -y @mermaid-js/mermaid-cli -i $_.FullName -o ($_.FullName -replace '\.mmd$', '.png') -b white --size 3000
 }
 ```
