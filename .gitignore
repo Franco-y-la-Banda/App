@@ -54,11 +54,10 @@ TestResult.xml
 nunit-*.xml
 /.vs
 
-# Asta
+# Astah
 design/*.lock
 design/*.bak
 design/*.~astah
-design/*.png
 design/*.jpg
 design/*.pdf
 /ViajeHonesto/angular/.vscode
