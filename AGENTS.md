@@ -5,7 +5,7 @@
 - `ViajeHonesto/`: solución ABP 9.3.7 sobre .NET 9 (DDD, EF Core + SQL Server).
 - `ViajeHonesto/angular/`: SPA Angular 20 (ABP + Lepton-X).
 - `docs/`: alcance académico. `docs/Condiciones de aprobación del práctico final 2025.md` es el alcance mínimo exigido y modifica al `docs/TP Final v0.1.md` (spec original más amplia). `docs/checklist.md` lleva el estado.
-- `design/`: modelo UML en Astah.
+- `design/`: modelo de dominio en Mermaid (fuentes `.mmd` y SVG exportados; ver `design/README.md`).
 - Ramas: `main`, `stg`, `prod`. La entrega final se hace por PR a `prod`.
 - Guías por área: `ViajeHonesto/AGENTS.md` (backend) y `ViajeHonesto/angular/AGENTS.md` (frontend).
 
