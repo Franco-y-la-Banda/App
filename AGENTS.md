@@ -30,12 +30,14 @@
 
 ## Git
 
-- El agente no hace commits ni push: propone el mensaje y espera autorización (o que el usuario lo haga a mano).
-- Mensajes: conventional commits en inglés (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), en una línea. Sin cuerpo salvo que sea realmente necesario.
+- El agente no hace commits ni push: propone los mensajes y espera autorización (o que el usuario lo haga a mano).
+- Issues: título breve en español; descripción con `# Objetivo` (1–2 párrafos) y, si aplica, `# Lista de tareas` con viñetas.
 - Ramas: `main` (desarrollo principal, base de las ramas), `stg` (staging, pruebas previas a producción) y `prod` (estable, entrega).
-- Flujo: issue → rama `feature/<n>-…` o `fix/<n>-…` desde `main` → PR a `stg`, con `Closes #<n>` en la descripción. La entrega final es un PR a `prod`.
+- Flujo: issue → rama `<tipo>/<n>-<slug>` desde `main` (`feature/`, `fix/`, `docs/`) → PR a `stg`, con `Closes #<n>` en la descripción. La entrega final es un PR a `prod`.
+- Commits: conventional commits en inglés (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), en una línea. Sin cuerpo salvo que sea realmente necesario.
+- PRs: título breve en español; descripción con 2–3 viñetas y `Closes #<n>.`; merge commit borrando la rama.
 - Mientras la rama está abierta, mergear `stg` en ella para no quedar atrás.
-- Cuando `stg` pasa las pruebas, sincronizarlo a `main` (merge local o PR, el historial queda igual) para que `main` no quede atrás y siga sirviendo de base.
+- Cuando `stg` pasa las pruebas, sincronizarlo a `main` (fast-forward si es posible) para que `main` no quede atrás y siga sirviendo de base.
 - Nunca commits sueltos a `main`, `stg` ni `prod`: entran por PR (o por el merge de `stg` a `main`).
 
 ## Reglas transversales
