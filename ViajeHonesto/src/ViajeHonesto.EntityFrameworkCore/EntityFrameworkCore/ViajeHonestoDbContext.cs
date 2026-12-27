@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using ViajeHonesto.Destinations;
 using ViajeHonesto.Filtering;
 using ViajeHonesto.Reviews;
+using ViajeHonesto.Users;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.BlobStoring.Database.EntityFrameworkCore;
@@ -57,6 +58,7 @@ public class ViajeHonestoDbContext :
     public DbSet<Destination> Destinations { get; set; }
     public DbSet<DestinationPhoto> DestinationPhotos { get; set; }
     public DbSet<Review> Reviews { get; set; }
+    public DbSet<UserProfile> UserProfiles { get; set; }
 
 
     private readonly ICurrentUser _currentUser;
@@ -163,6 +165,32 @@ public class ViajeHonestoDbContext :
 
             b.HasOne<Destination>().WithMany().HasForeignKey(x => x.DestinationId);
             b.HasOne<IdentityUser>().WithMany().HasForeignKey(x => x.UserId);
+        });
+
+        builder.Entity<UserProfile>(b =>
+        {
+            b.ToTable(ViajeHonestoConsts.DbTablePrefix + "UserProfiles", ViajeHonestoConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+            b.HasKey(x => x.Id);
+
+            b.HasOne<IdentityUser>()
+                .WithOne()
+                .HasForeignKey<UserProfile>(x => x.Id)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            b.OwnsOne(x => x.NotificationPreference, preference =>
+            {
+                preference.Property(x => x.OnScreen).HasColumnName("NotificationOnScreen").IsRequired();
+                preference.Property(x => x.Email).HasColumnName("NotificationEmail").IsRequired();
+                preference.Property(x => x.Frequency).HasColumnName("NotificationFrequency").IsRequired();
+            });
+
+            b.OwnsOne(x => x.Photo, photo =>
+            {
+                photo.Property(x => x.BlobName).HasColumnName("PhotoBlobName").HasMaxLength(UserProfileConsts.MaxProfilePhotoBlobNameLength);
+                photo.Property(x => x.ContentType).HasColumnName("PhotoContentType").HasMaxLength(64);
+                photo.Property(x => x.SizeInBytes).HasColumnName("PhotoSizeInBytes");
+            });
         });
 
         //builder.Entity<YourEntity>(b =>
