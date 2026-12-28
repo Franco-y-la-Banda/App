@@ -1,0 +1,23 @@
+.profile-photo {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+}
+
+.profile-photo-placeholder {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e9ecef;
+  color: #6c757d;
+  font-size: 1.6rem;
+}
+
+// Separación entre el último campo y el botón Guardar del formulario de
+// contraseña de ABP, igualada a la de las demás pestañas.
+::ng-deep abp-change-password-form abp-button {
+  display: inline-block;
+  margin-top: 1rem;
+}

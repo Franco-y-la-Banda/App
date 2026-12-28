@@ -1,0 +1,254 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-12 col-md-3 mb-3 mb-md-0">
+        <ul class="nav flex-column nav-pills" role="tablist">
+          <li class="nav-item mb-2">
+            <button
+              type="button"
+              role="tab"
+              class="nav-link w-100 text-start"
+              [class.active]="selectedTab === 'datos'"
+              (click)="selectTab('datos')"
+            >
+              {{ 'AbpAccount::PersonalSettings' | abpLocalization }}
+            </button>
+          </li>
+          <li class="nav-item mb-2">
+            <button
+              type="button"
+              role="tab"
+              class="nav-link w-100 text-start"
+              [class.active]="selectedTab === 'preferencias'"
+              (click)="selectTab('preferencias')"
+            >
+              {{ '::Profile:NotificationPreferences' | abpLocalization }}
+            </button>
+          </li>
+          @if (!hidePasswordTab) {
+            <li class="nav-item mb-2">
+              <button
+                type="button"
+                role="tab"
+                class="nav-link w-100 text-start"
+                [class.active]="selectedTab === 'password'"
+                (click)="selectTab('password')"
+              >
+                {{ 'AbpIdentity::ChangePassword' | abpLocalization }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-9">
+        @if (errorMessage) {
+          <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+        }
+
+        @if (selectedTab === 'datos') {
+          <h5 class="mb-3">{{ '::Profile:PhotoTitle' | abpLocalization }}</h5>
+
+          <div class="d-flex align-items-center flex-wrap gap-3">
+            @if (photoUrl) {
+              <img [src]="photoUrl" [alt]="displayName" class="profile-photo rounded-circle" />
+            } @else {
+              <div class="profile-photo-placeholder rounded-circle">
+                <i class="fas fa-user"></i>
+              </div>
+            }
+
+            <div class="flex-grow-1">
+              @if (displayName) {
+                <div class="fw-semibold">{{ displayName }}</div>
+              }
+              @if (userName && displayName !== userName) {
+                <div class="text-muted">{{ userName }}</div>
+              }
+              <div class="form-text">{{ '::Profile:PhotoFormats' | abpLocalization }}</div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <label class="btn btn-primary mb-0" [class.disabled]="uploadingPhoto">
+                {{ '::Profile:UploadPhoto' | abpLocalization }}
+                <input
+                  type="file"
+                  hidden
+                  accept="image/jpeg,image/png,image/webp"
+                  [disabled]="uploadingPhoto"
+                  (change)="onPhotoSelected($event)"
+                />
+              </label>
+              @if (hasPhoto) {
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  [disabled]="deletingPhoto"
+                  (click)="removePhoto()"
+                >
+                  {{ '::Profile:RemovePhoto' | abpLocalization }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h5 class="mb-3">{{ 'AbpAccount::PersonalSettings' | abpLocalization }}</h5>
+
+          <form #personalForm="ngForm" (ngSubmit)="savePersonalSettings()">
+            <fieldset [disabled]="!identityProfileLoaded">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="personalName">
+                    {{ 'AbpIdentity::DisplayName:Name' | abpLocalization }}
+                  </label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="personalName"
+                    name="name"
+                    [(ngModel)]="personalData.name"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="personalSurname">
+                    {{ 'AbpIdentity::DisplayName:Surname' | abpLocalization }}
+                  </label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="personalSurname"
+                    name="surname"
+                    [(ngModel)]="personalData.surname"
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="personalEmail">
+                    {{ 'AbpIdentity::DisplayName:Email' | abpLocalization }}
+                  </label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="personalEmail"
+                    name="email"
+                    required
+                    [(ngModel)]="personalData.email"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="personalUserName">
+                    {{ 'AbpIdentity::DisplayName:UserName' | abpLocalization }}
+                  </label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="personalUserName"
+                    name="userName"
+                    required
+                    [(ngModel)]="personalData.userName"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="personalPhoneNumber">
+                    {{ 'AbpIdentity::DisplayName:PhoneNumber' | abpLocalization }}
+                  </label>
+                  <input
+                    class="form-control"
+                    type="tel"
+                    id="personalPhoneNumber"
+                    name="phoneNumber"
+                    [(ngModel)]="personalData.phoneNumber"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <abp-button
+                  iconClass="fa fa-check"
+                  buttonClass="btn btn-primary color-white"
+                  buttonType="submit"
+                  [loading]="savingPersonalSettings"
+                  [disabled]="personalForm.invalid"
+                >
+                  {{ 'AbpIdentity::Save' | abpLocalization }}
+                </abp-button>
+              </div>
+            </fieldset>
+          </form>
+        }
+
+        @if (selectedTab === 'preferencias') {
+          <h5 class="mb-3">{{ '::Profile:NotificationPreferences' | abpLocalization }}</h5>
+
+          <div class="form-check form-switch mb-3">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="notificationOnScreen"
+              [(ngModel)]="preferences.onScreen"
+            />
+            <label class="form-check-label" for="notificationOnScreen">
+              {{ '::Profile:OnScreenNotifications' | abpLocalization }}
+            </label>
+          </div>
+
+          <div class="form-check form-switch mb-3">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="notificationEmail"
+              [(ngModel)]="preferences.email"
+            />
+            <label class="form-check-label" for="notificationEmail">
+              {{ '::Profile:EmailNotifications' | abpLocalization }}
+            </label>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-label">{{ '::Profile:Frequency' | abpLocalization }}</div>
+            <div class="btn-group" role="group">
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="preferences.frequency === frequencyImmediate"
+                [class.btn-outline-primary]="preferences.frequency !== frequencyImmediate"
+                (click)="preferences.frequency = frequencyImmediate"
+              >
+                {{ '::Profile:FrequencyImmediate' | abpLocalization }}
+              </button>
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="preferences.frequency === frequencyWeekly"
+                [class.btn-outline-primary]="preferences.frequency !== frequencyWeekly"
+                (click)="preferences.frequency = frequencyWeekly"
+              >
+                {{ '::Profile:FrequencyWeekly' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <abp-button
+              iconClass="fa fa-check"
+              buttonClass="btn btn-primary color-white"
+              buttonType="button"
+              [loading]="savingPreferences"
+              (click)="savePreferences()"
+            >
+              {{ 'AbpIdentity::Save' | abpLocalization }}
+            </abp-button>
+          </div>
+        }
+
+        @if (selectedTab === 'password' && !hidePasswordTab) {
+          <h5 class="mb-3">{{ 'AbpIdentity::ChangePassword' | abpLocalization }}</h5>
+          @if (identityProfileLoaded) {
+            <abp-change-password-form></abp-change-password-form>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

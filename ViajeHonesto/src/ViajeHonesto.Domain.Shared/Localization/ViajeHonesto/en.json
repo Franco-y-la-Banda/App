@@ -49,6 +49,24 @@
     "Destinations:ReadOnWikidata": "Read on Wikidata",
     "ViajeHonesto:ProfilePhotoNotFound": "Profile photo not found.",
     "ViajeHonesto:InvalidProfilePhoto": "Profile photo must be a valid JPEG, PNG or WebP image.",
-    "ViajeHonesto:ProfilePhotoTooLarge": "Profile photo exceeds the maximum allowed size of 2 MB."
+    "ViajeHonesto:ProfilePhotoTooLarge": "Profile photo exceeds the maximum allowed size of 2 MB.",
+    "Profile:PhotoTitle": "Profile photo",
+    "Profile:UploadPhoto": "Upload photo",
+    "Profile:RemovePhoto": "Remove",
+    "Profile:PhotoFormats": "Allowed formats: JPG, PNG and WebP. Maximum size: 2 MB.",
+    "Profile:NotificationPreferences": "Notification preferences",
+    "Profile:OnScreenNotifications": "On-screen notifications",
+    "Profile:EmailNotifications": "Email notifications",
+    "Profile:Frequency": "Frequency",
+    "Profile:FrequencyImmediate": "Immediate",
+    "Profile:FrequencyWeekly": "Weekly",
+    "Profile:PhotoSavedSuccessfully": "Your profile photo was saved successfully.",
+    "Profile:PhotoRemovedSuccessfully": "Your profile photo was removed.",
+    "Profile:InvalidPhotoFile": "The file must be a JPG, PNG or WebP image no larger than 2 MB.",
+    "Profile:SuccessTitle": "Success",
+    "Profile:ErrorTitle": "Error",
+    "Profile:WarningTitle": "Warning",
+    "Profile:InfoTitle": "Information",
+    "Profile:PreferencesSavedSuccessfully": "Notification preferences saved successfully."
   }
 }

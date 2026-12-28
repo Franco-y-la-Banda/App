@@ -2,7 +2,8 @@ import { provideAbpCore, withOptions } from '@abp/ng.core';
 import { provideAbpOAuth } from '@abp/ng.oauth';
 import { provideSettingManagementConfig } from '@abp/ng.setting-management/config';
 import { provideFeatureManagementConfig } from '@abp/ng.feature-management';
-import { provideAbpThemeShared,} from '@abp/ng.theme.shared';
+import { ToasterService, provideAbpThemeShared,} from '@abp/ng.theme.shared';
+import { LocalizedToasterService } from './shared/localized-toaster.service';
 import { provideIdentityConfig } from '@abp/ng.identity/config';
 import { provideAccountConfig } from '@abp/ng.account/config';
 import { registerLocale } from '@abp/ng.core/locale';
@@ -36,5 +37,6 @@ export const appConfig: ApplicationConfig = {
     provideLogo(withEnvironmentOptions(environment)),
     provideAccountConfig(),
     provideAbpThemeShared(),
+    { provide: ToasterService, useClass: LocalizedToasterService },
   ]
 };

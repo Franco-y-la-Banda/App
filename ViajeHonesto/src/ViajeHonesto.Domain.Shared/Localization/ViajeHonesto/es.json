@@ -82,6 +82,24 @@
     "Destinations:ReadOnWikidata": "Leer en Wikidata",
     "ViajeHonesto:ProfilePhotoNotFound": "No se encontró la foto de perfil.",
     "ViajeHonesto:InvalidProfilePhoto": "La foto de perfil debe ser una imagen JPEG, PNG o WebP válida.",
-    "ViajeHonesto:ProfilePhotoTooLarge": "La foto de perfil supera el tamaño máximo permitido de 2 MB."
+    "ViajeHonesto:ProfilePhotoTooLarge": "La foto de perfil supera el tamaño máximo permitido de 2 MB.",
+    "Profile:PhotoTitle": "Foto de perfil",
+    "Profile:UploadPhoto": "Subir foto",
+    "Profile:RemovePhoto": "Eliminar",
+    "Profile:PhotoFormats": "Formatos permitidos: JPG, PNG y WebP. Tamaño máximo: 2 MB.",
+    "Profile:NotificationPreferences": "Preferencias de notificación",
+    "Profile:OnScreenNotifications": "Notificaciones en pantalla",
+    "Profile:EmailNotifications": "Notificaciones por email",
+    "Profile:Frequency": "Frecuencia",
+    "Profile:FrequencyImmediate": "Inmediata",
+    "Profile:FrequencyWeekly": "Semanal",
+    "Profile:PhotoSavedSuccessfully": "La foto de perfil se guardó correctamente.",
+    "Profile:PhotoRemovedSuccessfully": "La foto de perfil se eliminó.",
+    "Profile:InvalidPhotoFile": "El archivo debe ser una imagen JPG, PNG o WebP de hasta 2 MB.",
+    "Profile:SuccessTitle": "Éxito",
+    "Profile:ErrorTitle": "Error",
+    "Profile:WarningTitle": "Advertencia",
+    "Profile:InfoTitle": "Información",
+    "Profile:PreferencesSavedSuccessfully": "Las preferencias de notificación se guardaron correctamente."
   }
 }

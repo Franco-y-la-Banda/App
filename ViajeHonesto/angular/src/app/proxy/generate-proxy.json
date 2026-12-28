@@ -2048,6 +2048,201 @@
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<ViajeHonesto.Reviews.ReviewDto,ViajeHonesto.Reviews.ReviewDto,ViajeHonesto.Reviews.ReviewKey,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
             }
           }
+        },
+        "ViajeHonesto.Users.UserProfileAppService": {
+          "controllerName": "UserProfile",
+          "controllerGroupName": "UserProfile",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "ViajeHonesto.Users.UserProfileAppService",
+          "interfaces": [
+            {
+              "type": "ViajeHonesto.Users.IUserProfileAppService",
+              "name": "IUserProfileAppService",
+              "methods": [
+                {
+                  "name": "GetAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "ViajeHonesto.Users.MyUserProfileDto",
+                    "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+                  }
+                },
+                {
+                  "name": "UpdatePreferencesAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "ViajeHonesto.Users.UpdateNotificationPreferenceDto, ViajeHonesto.Application.Contracts",
+                      "type": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                      "typeSimple": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "ViajeHonesto.Users.MyUserProfileDto",
+                    "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+                  }
+                },
+                {
+                  "name": "UploadPhotoAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "file",
+                      "typeAsString": "Volo.Abp.Content.IRemoteStreamContent, Volo.Abp.Core",
+                      "type": "Volo.Abp.Content.IRemoteStreamContent",
+                      "typeSimple": "Volo.Abp.Content.IRemoteStreamContent",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "ViajeHonesto.Users.MyUserProfileDto",
+                    "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+                  }
+                },
+                {
+                  "name": "GetPhotoAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "Volo.Abp.Content.IRemoteStreamContent",
+                    "typeSimple": "Volo.Abp.Content.IRemoteStreamContent"
+                  }
+                },
+                {
+                  "name": "DeletePhotoAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "GetAsync": {
+              "uniqueName": "GetAsync",
+              "name": "GetAsync",
+              "httpMethod": "GET",
+              "url": "api/app/user-profile",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "ViajeHonesto.Users.MyUserProfileDto",
+                "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "ViajeHonesto.Users.IUserProfileAppService"
+            },
+            "UpdatePreferencesAsyncByInput": {
+              "uniqueName": "UpdatePreferencesAsyncByInput",
+              "name": "UpdatePreferencesAsync",
+              "httpMethod": "PUT",
+              "url": "api/app/user-profile/preferences",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "ViajeHonesto.Users.UpdateNotificationPreferenceDto, ViajeHonesto.Application.Contracts",
+                  "type": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                  "typeSimple": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                  "typeSimple": "ViajeHonesto.Users.UpdateNotificationPreferenceDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "ViajeHonesto.Users.MyUserProfileDto",
+                "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "ViajeHonesto.Users.IUserProfileAppService"
+            },
+            "UploadPhotoAsyncByFile": {
+              "uniqueName": "UploadPhotoAsyncByFile",
+              "name": "UploadPhotoAsync",
+              "httpMethod": "POST",
+              "url": "api/app/user-profile/upload-photo",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "file",
+                  "typeAsString": "Volo.Abp.Content.IRemoteStreamContent, Volo.Abp.Core",
+                  "type": "Volo.Abp.Content.IRemoteStreamContent",
+                  "typeSimple": "Volo.Abp.Content.IRemoteStreamContent",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "file",
+                  "name": "file",
+                  "jsonName": null,
+                  "type": "Volo.Abp.Content.IRemoteStreamContent",
+                  "typeSimple": "Volo.Abp.Content.IRemoteStreamContent",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "FormFile",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "ViajeHonesto.Users.MyUserProfileDto",
+                "typeSimple": "ViajeHonesto.Users.MyUserProfileDto"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "ViajeHonesto.Users.IUserProfileAppService"
+            },
+            "GetPhotoAsync": {
+              "uniqueName": "GetPhotoAsync",
+              "name": "GetPhotoAsync",
+              "httpMethod": "GET",
+              "url": "api/app/user-profile/photo",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "Volo.Abp.Content.IRemoteStreamContent",
+                "typeSimple": "Volo.Abp.Content.IRemoteStreamContent"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "ViajeHonesto.Users.IUserProfileAppService"
+            },
+            "DeletePhotoAsync": {
+              "uniqueName": "DeletePhotoAsync",
+              "name": "DeletePhotoAsync",
+              "httpMethod": "DELETE",
+              "url": "api/app/user-profile/photo",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "ViajeHonesto.Users.IUserProfileAppService"
+            }
+          }
         }
       }
     },
@@ -5075,6 +5270,176 @@
         }
       ]
     },
+    "ViajeHonesto.Users.MyUserProfileDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "NotificationPreference",
+          "jsonName": null,
+          "type": "ViajeHonesto.Users.NotificationPreferenceDto",
+          "typeSimple": "ViajeHonesto.Users.NotificationPreferenceDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Photo",
+          "jsonName": null,
+          "type": "ViajeHonesto.Users.ProfilePhotoDto",
+          "typeSimple": "ViajeHonesto.Users.ProfilePhotoDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "ViajeHonesto.Users.NotificationFrequency": {
+      "baseType": "System.Enum",
+      "isEnum": true,
+      "enumNames": [
+        "Immediate",
+        "Weekly"
+      ],
+      "enumValues": [
+        1,
+        2
+      ],
+      "genericArguments": null,
+      "properties": null
+    },
+    "ViajeHonesto.Users.NotificationPreferenceDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "OnScreen",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Email",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Frequency",
+          "jsonName": null,
+          "type": "ViajeHonesto.Users.NotificationFrequency",
+          "typeSimple": "enum",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "ViajeHonesto.Users.ProfilePhotoDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ContentType",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "SizeInBytes",
+          "jsonName": null,
+          "type": "System.Int64",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "ViajeHonesto.Users.UpdateNotificationPreferenceDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "OnScreen",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Email",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Frequency",
+          "jsonName": null,
+          "type": "ViajeHonesto.Users.NotificationFrequency",
+          "typeSimple": "enum",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "Volo.Abp.Account.ChangePasswordInput": {
       "baseType": null,
       "isEnum": false,
@@ -7943,6 +8308,51 @@
           "jsonName": null,
           "type": "System.Boolean",
           "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "Volo.Abp.Content.IRemoteStreamContent": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "FileName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ContentType",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ContentLength",
+          "jsonName": null,
+          "type": "System.Int64?",
+          "typeSimple": "number?",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

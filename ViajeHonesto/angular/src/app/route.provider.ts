@@ -1,5 +1,6 @@
-import { RoutesService, eLayoutType } from '@abp/ng.core';
+import { ReplaceableComponentsService, RoutesService, eLayoutType } from '@abp/ng.core';
 import { inject, provideAppInitializer } from '@angular/core';
+import { MyProfileComponent } from './account/my-profile/my-profile.component';
 
 export const APP_ROUTE_PROVIDER = [
   provideAppInitializer(() => {
@@ -8,6 +9,13 @@ export const APP_ROUTE_PROVIDER = [
 ];
 
 function configureRoutes() {
+  // Nuestra página de cuenta se monta en la misma ruta que trae ABP (/account/manage).
+  const replaceableComponents = inject(ReplaceableComponentsService);
+  replaceableComponents.add({
+    key: 'Account.ManageProfileComponent',
+    component: MyProfileComponent,
+  });
+
   const routes = inject(RoutesService);
   routes.add([
     {
