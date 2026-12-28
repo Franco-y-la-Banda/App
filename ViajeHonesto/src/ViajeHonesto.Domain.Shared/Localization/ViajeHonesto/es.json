@@ -79,6 +79,9 @@
     "Destinations:ExactLocation": "Ubicación exacta",
     "Destinations:OpenGoogleMaps": "Abrir en Google Maps",
     "Destinations:Summary": "Resumen del Destino",
-    "Destinations:ReadOnWikidata": "Leer en Wikidata"
+    "Destinations:ReadOnWikidata": "Leer en Wikidata",
+    "ViajeHonesto:ProfilePhotoNotFound": "No se encontró la foto de perfil.",
+    "ViajeHonesto:InvalidProfilePhoto": "La foto de perfil debe ser una imagen JPEG, PNG o WebP válida.",
+    "ViajeHonesto:ProfilePhotoTooLarge": "La foto de perfil supera el tamaño máximo permitido de 2 MB."
   }
 }

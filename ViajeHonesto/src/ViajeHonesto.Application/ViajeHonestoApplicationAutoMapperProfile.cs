@@ -1,5 +1,6 @@
 using ViajeHonesto.Destinations;
 using ViajeHonesto.Reviews;
+using ViajeHonesto.Users;
 using AutoMapper;
 
 namespace ViajeHonesto;
@@ -26,6 +27,10 @@ public class ViajeHonestoApplicationAutoMapperProfile : Profile
         CreateMap<RatingDto, Rating>();
 
         CreateMap<CComment, CommentDto>();
-        CreateMap<CommentDto, CComment>();       
+        CreateMap<CommentDto, CComment>();
+
+        CreateMap<UserProfile, MyUserProfileDto>();
+        CreateMap<NotificationPreference, NotificationPreferenceDto>();
+        CreateMap<ProfilePhoto, ProfilePhotoDto>();
     }
 }
