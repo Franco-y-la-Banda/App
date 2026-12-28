@@ -3,11 +3,11 @@
 - [ ] **1\. Gestión de usuarios**
   - [x] ~~1.1. Registrar un nuevo usuario.~~
   - [x] ~~1.2. Iniciar sesión con usuario y contraseña.~~
-  - [ ] 1.3. Actualizar datos de perfil (nombre, email, foto, preferencias).
+  - [x] ~~1.3. Actualizar datos de perfil (nombre, email, foto, preferencias).~~
   - [x] ~~1.4. Cambiar contraseña.~~
   - [ ] 1.5. Eliminar la propia cuenta.
   - [ ] 1.6. Consultar perfil público de otros usuarios.
-    - ABP cubre 1.1 (alta por Admin), 1.2 y 1.4; el auto-registro público quedó desactivado; 1.3, 1.5 y 1.6 no los da ABP por completo.
+    - ABP cubre 1.1 (alta por Admin), 1.2 y 1.4; el auto-registro público quedó desactivado; 1.3 suma foto y preferencias propias; 1.5 y 1.6 no los da ABP por completo.
 - [ ] **3\. Destinos turísticos (GeoDB Cities API)**
   - [x] ~~3.1. Buscar ciudades por nombre.~~
   - [x] ~~3.2. Buscar ciudades filtrando por país, región o población mínima.~~
@@ -48,7 +48,7 @@ Todos los métodos de backend deberán tener pruebas unitarias y/o de integraci�
 - [ ] **1\. Gestión de usuarios**
   - [x] ~~1.1. Registrar un nuevo usuario.~~
   - [x] ~~1.2. Iniciar sesión con usuario y contraseña.~~
-  - [ ] 1.3. Actualizar datos de perfil (nombre, email, foto, preferencias).
+  - [x] ~~1.3. Actualizar datos de perfil (nombre, email, foto, preferencias).~~
   - [x] ~~1.4. Cambiar contraseña.~~
   - [ ] 1.5. Eliminar la propia cuenta.
   - [ ] 1.6. Consultar perfil público de otros usuarios.
